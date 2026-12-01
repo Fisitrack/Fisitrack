@@ -106,4 +106,17 @@ class AsignacionCreate(BaseModel):
 class Asignacion(AsignacionCreate):
     idAsignacion: int
     idTratamiento: int
-    estado: str = "vigente"        
+    estado: str = "vigente"
+
+
+
+# ── HU-023: Registrar sesión y asistencia ──
+class SesionCreate(BaseModel):
+    idCita: int
+    asistencia: bool
+    notas: str | None = None
+    motivo: str | None = None
+
+
+class Sesion(SesionCreate):
+    idSesion: int            
