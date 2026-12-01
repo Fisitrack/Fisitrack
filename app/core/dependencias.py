@@ -32,3 +32,9 @@ from app.services.asignacion_service import AsignacionService
 tratamiento_repo = TratamientoRepository()
 asignacion_repo = AsignacionRepository()
 asignacion_service = AsignacionService(asignacion_repo, rutina_repo, tratamiento_repo)
+
+from app.repositories.sesion_repo import SesionRepository
+from app.services.sesion_service import SesionService
+
+sesion_repo = SesionRepository()
+sesion_service = SesionService(sesion_repo, cita_repo)
