@@ -51,3 +51,9 @@ from app.services.observacion_service import ObservacionService
 
 observacion_repo = ObservacionRepository()
 observacion_service = ObservacionService(observacion_repo, repo, tratamiento_repo)
+
+
+from app.services.sugerencia_service import SugerenciaService
+
+sugerencia_service = SugerenciaService(repo, tratamiento_repo, asignacion_repo,
+                                       rutina_repo, observacion_repo)
