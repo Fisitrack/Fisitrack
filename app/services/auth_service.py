@@ -38,3 +38,10 @@ class AuthService:
                                "expira": datetime.now() + timedelta(seconds=EXPIRA_EN)}
         return {"token": token, "nombre": usuario.nombre, "rol": usuario.rol,
                 "expira_en": EXPIRA_EN}
+
+    # HU-085: obtiene el rol del usuario a partir de su token
+    def rol_por_token(self, token: str):
+        sesion = self._tokens.get(token)
+        if not sesion or sesion["expira"] < datetime.now():
+            return None
+        return sesion["rol"]

@@ -73,3 +73,8 @@ auth_service = AuthService(usuario_repo)
 
 from app.services.copago_service import CopagoService
 copago_service = CopagoService(cita_repo, repo)
+
+from app.repositories.fisioterapeuta_repo import FisioterapeutaRepository
+from app.services.fisioterapeuta_service import FisioterapeutaService
+fisioterapeuta_repo = FisioterapeutaRepository()
+fisioterapeuta_service = FisioterapeutaService(fisioterapeuta_repo, auth_service)

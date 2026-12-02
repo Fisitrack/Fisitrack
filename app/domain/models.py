@@ -153,3 +153,18 @@ class Usuario(BaseModel):
     rol: str
     contrasena_cifrada: str
     activo: bool = True
+
+
+
+# ── HU-085: Registrar perfil profesional del fisioterapeuta ──
+class FisioterapeutaCreate(BaseModel):
+    nombre: str = Field(..., min_length=3, max_length=100)
+    documento: str = Field(..., pattern=r"^\d{6,10}$")
+    correo: str = Field(..., pattern=r"^[\w\.-]+@[\w\.-]+\.\w+$")
+    telefono: str = Field(..., pattern=r"^\d{10}$")
+    especialidad: str = Field(..., min_length=3)
+
+
+class Fisioterapeuta(FisioterapeutaCreate):
+    idFisioterapeuta: int
+    estado: str = "activo"
