@@ -70,3 +70,6 @@ from app.services.auth_service import AuthService
 
 usuario_repo = UsuarioRepository()
 auth_service = AuthService(usuario_repo)
+
+from app.services.copago_service import CopagoService
+copago_service = CopagoService(cita_repo, repo)

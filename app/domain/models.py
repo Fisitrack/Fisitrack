@@ -1,22 +1,21 @@
 ﻿from pydantic import BaseModel, Field
-from datetime import date
+from datetime import date, datetime, time
 
 
-# ── Modelo base: datos que envía el recepcionista ──
+# ── HU-001: Pacientes ──
 class PacienteBase(BaseModel):
     nombre: str = Field(..., min_length=3, max_length=100)
     documento: str = Field(..., pattern=r"^\d{6,10}$")
     telefono: str = Field(..., pattern=r"^\d{10}$")
     correo: str = Field(..., pattern=r"^[\w\.-]+@[\w\.-]+\.\w+$")
     fechaNacimiento: date
+    regimen: str | None = Field(None, pattern="^(SUBSIDIADO|CONTRIBUTIVO|ESPECIAL)$")
 
 
-# ── Para CREAR un paciente (sin id) ──
 class PacienteCreate(PacienteBase):
     pass
 
 
-# ── Paciente completo (con id y estado) ──
 class Paciente(PacienteBase):
     idPaciente: int
     estado: str = "activo"
@@ -25,11 +24,7 @@ class Paciente(PacienteBase):
         from_attributes = True
 
 
-
 # ── HU-009: Citas ──
-from datetime import datetime
-
-
 class CitaCreate(BaseModel):
     idPaciente: int
     idFisioterapeuta: int
@@ -44,8 +39,7 @@ class Cita(CitaCreate):
 
 # ── HU-011: Reprogramar cita ──
 class CitaReprogramar(BaseModel):
-    fechaHora: datetime    
-
+    fechaHora: datetime
 
 
 # ── HU-012: Cancelar cita ──
@@ -53,11 +47,7 @@ class CitaCancelar(BaseModel):
     motivo: str | None = None
 
 
-
 # ── HU-013: Registrar horario disponible ──
-from datetime import time
-
-
 class BloqueHorario(BaseModel):
     fecha: date
     hora_inicio: time
@@ -67,7 +57,6 @@ class BloqueHorario(BaseModel):
 class HorarioCreate(BaseModel):
     idFisioterapeuta: int
     bloques: list[BloqueHorario]
-
 
 
 # ── HU-016: Registrar rutina en el catálogo ──
@@ -86,7 +75,6 @@ class RutinaCreate(BaseModel):
 
 class Rutina(RutinaCreate):
     idRutina: int
-
 
 
 # ── HU-020: Asignar rutina a un tratamiento ──
@@ -109,7 +97,6 @@ class Asignacion(AsignacionCreate):
     estado: str = "vigente"
 
 
-
 # ── HU-023: Registrar sesión y asistencia ──
 class SesionCreate(BaseModel):
     idCita: int
@@ -119,8 +106,7 @@ class SesionCreate(BaseModel):
 
 
 class Sesion(SesionCreate):
-    idSesion: int            
-
+    idSesion: int
 
 
 # ── HU-028: Registrar citas de fisioterapia previas ──
@@ -153,7 +139,6 @@ class ObservacionClinicaCreate(BaseModel):
 class ObservacionClinica(ObservacionClinicaCreate):
     idObservacion: int
     fecha: date
-
 
 
 # ── HU-081: Iniciar sesión ──
