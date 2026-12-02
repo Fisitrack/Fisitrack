@@ -38,3 +38,10 @@ from app.services.sesion_service import SesionService
 
 sesion_repo = SesionRepository()
 sesion_service = SesionService(sesion_repo, cita_repo)
+
+
+from app.repositories.cita_previa_repo import CitaPreviaRepository
+from app.services.cita_previa_service import CitaPreviaService
+
+cita_previa_repo = CitaPreviaRepository()
+cita_previa_service = CitaPreviaService(cita_previa_repo, repo)
