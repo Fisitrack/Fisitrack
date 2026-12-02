@@ -22,3 +22,10 @@ class AsignacionRepository:
         self._db[self._next_id] = asignacion
         self._next_id += 1
         return asignacion
+    
+    def get_vigente_por_tratamiento(self, id_tratamiento: int) -> Optional[Asignacion]:
+        # Busca la rutina vigente asignada a un tratamiento (la usa la HU-022)
+        for a in self._db.values():
+            if a.idTratamiento == id_tratamiento and a.estado == "vigente":
+                return a
+        return None
