@@ -17,6 +17,8 @@ from app.api.observaciones.registrar_observacion_api import router as registrar_
 from app.api.rutinas.sugerir_ajuste_api import router as sugerir_ajuste_router
 from app.api.internas.consultar_diagnostico_api import router as consultar_diagnostico_router
 from app.api.citas.estadistica_citas_mes_api import router as estadistica_citas_mes_router
+from app.api.auth.iniciar_sesion_api import router as iniciar_sesion_router
+
 
 app = FastAPI(
     title="Fisitrack",
@@ -40,7 +42,7 @@ app.include_router(registrar_observacion_router)
 app.include_router(sugerir_ajuste_router)
 app.include_router(consultar_diagnostico_router)
 app.include_router(estadistica_citas_mes_router)
-
+app.include_router(iniciar_sesion_router)
 
 
 @app.get("/health")
@@ -59,7 +61,7 @@ def error_validacion(request: Request, exc: RequestValidationError):
         mensaje = "Fecha y hora no válidas. Use formato AAAA-MM-DDTHH:MM:SS y una fecha futura"
     elif ruta.startswith("/api/v1/horarios"):
         mensaje = "Formato inválido. Use fecha AAAA-MM-DD y hora HH:MM"
-    elif ruta.startswith(("/api/v1/rutinas", "/api/v1/observaciones-clinicas")):
+    elif ruta.startswith(("/api/v1/rutinas", "/api/v1/observaciones-clinicas", "/api/v1/auth")):
         faltantes = [str(e["loc"][-1]) for e in exc.errors() if e["type"] == "missing"]
         if faltantes:
             mensaje = "Faltan campos obligatorios: " + ", ".join(faltantes)

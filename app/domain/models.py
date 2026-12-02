@@ -153,3 +153,18 @@ class ObservacionClinicaCreate(BaseModel):
 class ObservacionClinica(ObservacionClinicaCreate):
     idObservacion: int
     fecha: date
+
+
+
+# ── HU-081: Iniciar sesión ──
+class LoginRequest(BaseModel):
+    usuario: str
+    contrasena: str
+
+
+class Usuario(BaseModel):
+    usuario: str
+    nombre: str
+    rol: str
+    contrasena_cifrada: str
+    activo: bool = True

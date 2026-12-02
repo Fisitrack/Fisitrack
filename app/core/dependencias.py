@@ -63,3 +63,10 @@ sugerencia_service = SugerenciaService(repo, tratamiento_repo, asignacion_repo,
 from app.services.diagnostico_service import DiagnosticoService
 
 diagnostico_service = DiagnosticoService(repo, tratamiento_repo, cita_previa_repo)
+
+
+from app.repositories.usuario_repo import UsuarioRepository
+from app.services.auth_service import AuthService
+
+usuario_repo = UsuarioRepository()
+auth_service = AuthService(usuario_repo)
