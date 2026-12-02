@@ -120,3 +120,18 @@ class SesionCreate(BaseModel):
 
 class Sesion(SesionCreate):
     idSesion: int            
+
+
+
+# ── HU-028: Registrar citas de fisioterapia previas ──
+class CitaPreviaCreate(BaseModel):
+    fechaCita: date | None = None
+    motivo: str | None = None
+    lugar: str | None = None
+    observaciones: str | None = None
+
+
+class CitaPrevia(CitaPreviaCreate):
+    idCitaPrevia: int
+    idPaciente: int
+    fechaRegistro: date
