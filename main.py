@@ -2,6 +2,7 @@
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.api.auth.iniciar_sesion_api import router as iniciar_sesion_router
 from app.api.pacientes.registrar_paciente_api import router as registrar_paciente_router
 from app.api.pacientes.consultar_paciente_api import router as consultar_paciente_router
 from app.api.citas.crear_cita_api import router as crear_cita_router
@@ -17,7 +18,7 @@ from app.api.observaciones.registrar_observacion_api import router as registrar_
 from app.api.rutinas.sugerir_ajuste_api import router as sugerir_ajuste_router
 from app.api.internas.consultar_diagnostico_api import router as consultar_diagnostico_router
 from app.api.citas.estadistica_citas_mes_api import router as estadistica_citas_mes_router
-from app.api.auth.iniciar_sesion_api import router as iniciar_sesion_router
+
 
 
 app = FastAPI(
@@ -27,6 +28,7 @@ app = FastAPI(
 )
 
 # Registra los endpoints
+app.include_router(iniciar_sesion_router)
 app.include_router(registrar_paciente_router)
 app.include_router(consultar_paciente_router)
 app.include_router(crear_cita_router)
@@ -42,7 +44,7 @@ app.include_router(registrar_observacion_router)
 app.include_router(sugerir_ajuste_router)
 app.include_router(consultar_diagnostico_router)
 app.include_router(estadistica_citas_mes_router)
-app.include_router(iniciar_sesion_router)
+
 
 
 @app.get("/health")
