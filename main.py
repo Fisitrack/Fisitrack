@@ -13,7 +13,7 @@ from app.api.rutinas.registrar_rutina_api import router as registrar_rutina_rout
 from app.api.tratamientos.asignar_rutina_api import router as asignar_rutina_router
 from app.api.sesiones.registrar_sesion_api import router as registrar_sesion_router
 from app.api.pacientes.registrar_citas_previas_api import router as registrar_citas_previas_router
-
+from app.api.observaciones.registrar_observacion_api import router as registrar_observacion_router
 
 
 app = FastAPI(
@@ -22,7 +22,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Registra los endpoints de pacientes
+# Registra los endpoints
 app.include_router(registrar_paciente_router)
 app.include_router(consultar_paciente_router)
 app.include_router(crear_cita_router)
@@ -34,6 +34,8 @@ app.include_router(registrar_rutina_router)
 app.include_router(asignar_rutina_router)
 app.include_router(registrar_sesion_router)
 app.include_router(registrar_citas_previas_router)
+app.include_router(registrar_observacion_router)
+
 
 @app.get("/health")
 def health():
@@ -41,7 +43,7 @@ def health():
             "environment": "development"}
 
 
-# Datos incompletos o con formato inválido -> 400 (como pide la HU-001)
+# Datos incompletos o con formato inválido -> 400
 @app.exception_handler(RequestValidationError)
 def error_validacion(request: Request, exc: RequestValidationError):
     ruta = request.url.path
@@ -49,7 +51,7 @@ def error_validacion(request: Request, exc: RequestValidationError):
         mensaje = "Fecha y hora no válidas. Use formato AAAA-MM-DDTHH:MM:SS y una fecha futura"
     elif ruta.startswith("/api/v1/horarios"):
         mensaje = "Formato inválido. Use fecha AAAA-MM-DD y hora HH:MM"
-    elif ruta.startswith("/api/v1/rutinas"):
+    elif ruta.startswith(("/api/v1/rutinas", "/api/v1/observaciones-clinicas")):
         faltantes = [str(e["loc"][-1]) for e in exc.errors() if e["type"] == "missing"]
         if faltantes:
             mensaje = "Faltan campos obligatorios: " + ", ".join(faltantes)
@@ -63,6 +65,8 @@ def error_validacion(request: Request, exc: RequestValidationError):
         status_code=400,
         content={"mensaje": mensaje, "data": None, "success": False}
     )
+
+
 # Otros errores (ej. documento duplicado 409) con el mismo formato
 @app.exception_handler(HTTPException)
 def error_http(request: Request, exc: HTTPException):

@@ -45,3 +45,9 @@ from app.services.cita_previa_service import CitaPreviaService
 
 cita_previa_repo = CitaPreviaRepository()
 cita_previa_service = CitaPreviaService(cita_previa_repo, repo)
+
+from app.repositories.observacion_repo import ObservacionRepository
+from app.services.observacion_service import ObservacionService
+
+observacion_repo = ObservacionRepository()
+observacion_service = ObservacionService(observacion_repo, repo, tratamiento_repo)

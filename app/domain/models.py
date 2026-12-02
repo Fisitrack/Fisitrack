@@ -135,3 +135,21 @@ class CitaPrevia(CitaPreviaCreate):
     idCitaPrevia: int
     idPaciente: int
     fechaRegistro: date
+
+
+# ── HU-025: Registrar observaciones clínicas del paciente en cada sesión ──
+class DatosSesion(BaseModel):
+    nivel_dolor: int
+    movilidad: str | None = None
+    descripcion: str | None = None
+
+
+class ObservacionClinicaCreate(BaseModel):
+    idPaciente: int
+    datos_sesion: DatosSesion
+    observaciones: str | None = None
+
+
+class ObservacionClinica(ObservacionClinicaCreate):
+    idObservacion: int
+    fecha: date
