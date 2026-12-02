@@ -57,3 +57,9 @@ from app.services.sugerencia_service import SugerenciaService
 
 sugerencia_service = SugerenciaService(repo, tratamiento_repo, asignacion_repo,
                                        rutina_repo, observacion_repo)
+
+
+
+from app.services.diagnostico_service import DiagnosticoService
+
+diagnostico_service = DiagnosticoService(repo, tratamiento_repo, cita_previa_repo)

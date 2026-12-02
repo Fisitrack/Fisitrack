@@ -15,6 +15,7 @@ from app.api.sesiones.registrar_sesion_api import router as registrar_sesion_rou
 from app.api.pacientes.registrar_citas_previas_api import router as registrar_citas_previas_router
 from app.api.observaciones.registrar_observacion_api import router as registrar_observacion_router
 from app.api.rutinas.sugerir_ajuste_api import router as sugerir_ajuste_router
+from app.api.internas.consultar_diagnostico_api import router as consultar_diagnostico_router
 
 
 app = FastAPI(
@@ -37,6 +38,7 @@ app.include_router(registrar_sesion_router)
 app.include_router(registrar_citas_previas_router)
 app.include_router(registrar_observacion_router)
 app.include_router(sugerir_ajuste_router)
+app.include_router(consultar_diagnostico_router)
 
 
 @app.get("/health")
@@ -49,7 +51,9 @@ def health():
 @app.exception_handler(RequestValidationError)
 def error_validacion(request: Request, exc: RequestValidationError):
     ruta = request.url.path
-    if ruta.startswith("/api/v1/citas"):
+    if ruta.startswith("/api/v1/interno"):
+        mensaje = "El id del paciente no es válido"
+    elif ruta.startswith("/api/v1/citas"):
         mensaje = "Fecha y hora no válidas. Use formato AAAA-MM-DDTHH:MM:SS y una fecha futura"
     elif ruta.startswith("/api/v1/horarios"):
         mensaje = "Formato inválido. Use fecha AAAA-MM-DD y hora HH:MM"
