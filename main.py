@@ -18,7 +18,7 @@ from app.api.observaciones.registrar_observacion_api import router as registrar_
 from app.api.rutinas.sugerir_ajuste_api import router as sugerir_ajuste_router
 from app.api.internas.consultar_diagnostico_api import router as consultar_diagnostico_router
 from app.api.citas.estadistica_citas_mes_api import router as estadistica_citas_mes_router
-
+from app.api.citas.calcular_copago_api import router as calcular_copago_router
 
 
 app = FastAPI(
@@ -44,6 +44,8 @@ app.include_router(registrar_observacion_router)
 app.include_router(sugerir_ajuste_router)
 app.include_router(consultar_diagnostico_router)
 app.include_router(estadistica_citas_mes_router)
+app.include_router(calcular_copago_router)
+
 
 
 
