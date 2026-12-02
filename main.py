@@ -16,7 +16,7 @@ from app.api.pacientes.registrar_citas_previas_api import router as registrar_ci
 from app.api.observaciones.registrar_observacion_api import router as registrar_observacion_router
 from app.api.rutinas.sugerir_ajuste_api import router as sugerir_ajuste_router
 from app.api.internas.consultar_diagnostico_api import router as consultar_diagnostico_router
-
+from app.api.citas.estadistica_citas_mes_api import router as estadistica_citas_mes_router
 
 app = FastAPI(
     title="Fisitrack",
@@ -39,6 +39,8 @@ app.include_router(registrar_citas_previas_router)
 app.include_router(registrar_observacion_router)
 app.include_router(sugerir_ajuste_router)
 app.include_router(consultar_diagnostico_router)
+app.include_router(estadistica_citas_mes_router)
+
 
 
 @app.get("/health")

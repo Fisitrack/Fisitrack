@@ -118,3 +118,32 @@ class CitaService:
                                 detail="La cita no puede cancelarse en su estado actual")
 
         return self.cita_repo.cancelar(id_cita, data.motivo.strip())
+    
+    def estadistica_mensual(self, anio: str | None = None) -> dict:
+        # Si no envían año, se usa el año actual
+        if anio is None:
+            anio = str(datetime.now().year)
+
+        # Regla: el año debe tener 4 dígitos
+        if not (anio.isdigit() and len(anio) == 4):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
+                                detail="Año no válido. Debe tener formato YYYY")
+        anio = int(anio)
+
+        nombres = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
+                   "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+        meses = [{"mes": m, "nombreMes": nombres[m - 1], "total": 0, "agendadas": 0,
+                  "confirmadas": 0, "canceladas": 0, "atendidas": 0} for m in range(1, 13)]
+
+        # Cuenta las citas del año por mes y por estado
+        for cita in self.cita_repo.get_all():
+            if cita.fechaHora.year == anio:
+                mes = meses[cita.fechaHora.month - 1]
+                campo = {"agendada": "agendadas", "confirmada": "confirmadas",
+                         "cancelada": "canceladas", "atendida": "atendidas"}.get(cita.estado)
+                if campo:
+                    mes[campo] += 1
+                    mes["total"] += 1
+
+        return {"anio": anio, "meses": meses,
+                "total_anio": sum(m["total"] for m in meses)}
