@@ -60,3 +60,9 @@ class CitaRepository:
         cita.estado = "cancelada"
         cita.motivo = motivo
         return cita
+    
+    def marcar_atendida(self, id_cita: int) -> Cita:
+        # Cambia el estado de la cita a atendida (HU-023)
+        cita = self._db[id_cita]
+        cita.estado = "atendida"
+        return cita

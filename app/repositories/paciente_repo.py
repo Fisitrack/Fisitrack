@@ -1,4 +1,5 @@
 from typing import Optional, List
+from datetime import date
 from app.domain.models import Paciente, PacienteCreate
 
 
@@ -6,7 +7,21 @@ class PacienteRepository:
     """Simulamos una base de datos con un diccionario."""
 
     def __init__(self):
-        self._db: dict[int, Paciente] = {}
+        # Datos de prueba (HU-033): pacientes con estado inactivo y dado de alta
+        self._db: dict[int, Paciente] = {
+            98: Paciente(
+                idPaciente=98, nombre="Pedro Castillo", documento="1045678912",
+                telefono="3012345678", correo="pedro.castillo@gmail.com",
+                fechaNacimiento=date(1980, 6, 12), regimen="CONTRIBUTIVO",
+                estado="inactivo"
+            ),
+            99: Paciente(
+                idPaciente=99, nombre="Sofía Ramírez", documento="1056789123",
+                telefono="3023456789", correo="sofia.ramirez@gmail.com",
+                fechaNacimiento=date(1975, 9, 30), regimen="SUBSIDIADO",
+                estado="dado de alta"
+            ),
+        }
         self._next_id: int = 101
 
     def get_all(self) -> List[Paciente]:
