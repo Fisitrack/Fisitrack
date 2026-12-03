@@ -78,3 +78,5 @@ from app.repositories.fisioterapeuta_repo import FisioterapeutaRepository
 from app.services.fisioterapeuta_service import FisioterapeutaService
 fisioterapeuta_repo = FisioterapeutaRepository()
 fisioterapeuta_service = FisioterapeutaService(fisioterapeuta_repo, auth_service)
+from app.services.estado_paciente_service import EstadoPacienteService
+estado_paciente_service = EstadoPacienteService(repo)
