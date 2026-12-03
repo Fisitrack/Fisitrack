@@ -20,6 +20,7 @@ from app.api.tratamientos.asignar_rutina_api import router as asignar_rutina_rou
 from app.api.sesiones.registrar_sesion_api import router as registrar_sesion_router
 from app.api.observaciones.registrar_observacion_api import router as registrar_observacion_router
 from app.api.internas.consultar_diagnostico_api import router as consultar_diagnostico_router
+from app.api.internas.consultar_estado_paciente_api import router as consultar_estado_paciente_router
 
 
 app = FastAPI(
@@ -47,6 +48,8 @@ app.include_router(registrar_sesion_router)
 app.include_router(registrar_observacion_router)
 app.include_router(sugerir_ajuste_router)
 app.include_router(consultar_diagnostico_router)
+app.include_router(consultar_estado_paciente_router)
+
 
 
 @app.get("/health")
